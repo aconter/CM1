@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Robux Gratuits - Générateur 2026</title>
+<!--
+  Page pédagogique de sensibilisation au phishing pour des élèves de primaire.
+  Aucune donnée n'est enregistrée ni envoyée : tout reste dans le navigateur.
+  Il n'y a volontairement aucun vrai champ mot de passe.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: radial-gradient(circle at top, #2b2f77, #0d0f2b); color: #fff; min-height: 100vh; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 60px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; opacity: .85; }
+  .live { background: #e53935; padding: 3px 10px; border-radius: 12px; font-weight: 700; }
+  h1 { text-align: center; font-size: 38px; margin: 26px 0 6px; color: #ffd400; text-shadow: 3px 3px 0 #b36b00; }
+  .sub { text-align: center; margin: 0 0 22px; }
+  .timer { text-align: center; background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; margin-bottom: 22px; }
+  .timer b { color: #ff5252; font-size: 22px; }
+  .card { background: #fff; color: #1f2328; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .step { font-weight: 800; color: #3b6fd8; margin-bottom: 10px; }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .choice { border: 3px solid #e3e6ea; border-radius: 12px; padding: 14px 6px; text-align: center; cursor: pointer; font-weight: 800; font-size: 20px; }
+  .choice small { display: block; font-weight: 600; font-size: 12px; color: #6a737d; }
+  .choice.sel { border-color: #00b22d; background: #e9f9ee; }
+  label { font-weight: 700; display: block; margin: 10px 0 6px; }
+  input { width: 100%; padding: 13px; font-size: 17px; border: 2px solid #d0d7de; border-radius: 10px; }
+  .btn { width: 100%; margin-top: 18px; background: #00b22d; color: #fff; border: 0; padding: 16px; font-size: 20px; font-weight: 800; border-radius: 12px; cursor: pointer; }
+  .btn:disabled { background: #9ccfab; cursor: not-allowed; }
+  .hidden { display: none; }
+  .feed { margin-top: 22px; font-size: 14px; background: rgba(255,255,255,.08); border-radius: 10px; padding: 12px 14px; min-height: 48px; }
+  .loading { text-align: center; padding: 20px 0; font-weight: 700; }
+  .bar { height: 14px; background: #eee; border-radius: 7px; overflow: hidden; margin-top: 12px; }
+  .bar div { height: 100%; width: 0; background: #00b22d; transition: width 2.2s ease; }
+
+  /* Écran de révélation */
+  #reveal { position: fixed; inset: 0; background: #fff8e1; color: #1f2328; overflow: auto; }
+  #reveal .in { max-width: 760px; margin: 0 auto; padding: 30px 20px 60px; }
+  #reveal h2 { font-size: 46px; text-align: center; color: #d32f2f; margin: 10px 0; }
+  #reveal .hook { text-align: center; font-size: 70px; }
+  #reveal .lead { font-size: 21px; text-align: center; }
+  .box { background: #fff; border-radius: 14px; padding: 18px 22px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); font-size: 18px; line-height: 1.5; }
+  .box h3 { margin: 0 0 10px; }
+  .box ul { margin: 0; padding-left: 22px; }
+  .stolen li { color: #b71c1c; font-weight: 600; }
+  .good { background: #e8f5e9; }
+  .good ul { list-style: none; padding-left: 0; }
+  .good li { font-weight: 700; }
+  .safe { text-align: center; margin-top: 22px; font-size: 15px; color: #4a5560; }
+  .again { display: block; margin: 18px auto 0; background: #3b6fd8; color: #fff; border: 0; padding: 12px 26px; font-size: 17px; border-radius: 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="page">
+  <div class="top"><span>robux-gratuits</span><span class="live">● 2 847 joueurs en ligne</span></div>
+  <h1>10 000 ROBUX GRATUITS</h1>
+  <p class="sub">Le générateur secret que les autres joueurs ne veulent pas que tu connaisses !</p>
+  <div class="timer">⏰ Offre valable encore <b id="clock">04:59</b></div>
+
+  <div class="card" id="form">
+    <div class="step">Étape 1 : choisis ton cadeau</div>
+    <div class="choices">
+      <div class="choice" data-v="1 000">1 000<small>Robux</small></div>
+      <div class="choice" data-v="5 000">5 000<small>Robux</small></div>
+      <div class="choice sel" data-v="10 000">10 000<small>Robux 🔥</small></div>
+    </div>
+    <div class="step">Étape 2 : ton compte</div>
+    <label for="pseudo">Ton pseudo dans le jeu</label>
+    <input id="pseudo" autocomplete="off" placeholder="ex : SuperNinja42">
+    <button class="btn" id="go" disabled>ENVOYER MES ROBUX 🚀</button>
+  </div>
+
+  <div class="card hidden" id="loading">
+    <div class="loading" id="loadtxt">Connexion au serveur...</div>
+    <div class="bar"><div id="barfill"></div></div>
+  </div>
+
+  <div class="card hidden" id="verify">
+    <div class="step">Étape 3 : connexion à ton compte</div>
+    <p>Presque fini <b id="pname"></b> ! Connecte-toi pour qu'on dépose tes <b id="amount2"></b> Robux.</p>
+    <label for="email">Ton adresse e-mail</label>
+    <input id="email" autocomplete="off" placeholder="ex : prenom@email.com">
+    <label for="pass">Ton mot de passe</label>
+    <input id="pass" type="password" autocomplete="off" placeholder="Ton mot de passe du jeu">
+    <button class="btn" id="go2" disabled>CONTINUER</button>
+  </div>
+
+  <div class="card hidden" id="pay">
+    <div class="step">Étape 4 : vérification finale</div>
+    <p>Pour prouver que tu n'es pas un robot, entre la <b>carte bancaire</b> de tes parents. On ne débite rien, c'est juste pour vérifier. 😇</p>
+    <label for="card">Numéro de carte</label>
+    <input id="card" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456">
+    <div style="display:flex; gap:12px;">
+      <div style="flex:1"><label for="exp">Expiration</label><input id="exp" autocomplete="off" placeholder="MM/AA"></div>
+      <div style="flex:1"><label for="cvc">Code secret (dos)</label><input id="cvc" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+    </div>
+    <button class="btn" id="go3" disabled>VALIDER ET RECEVOIR MES ROBUX 🚀</button>
+  </div>
+
+  <div class="feed" id="feed">🎉 Chargement des gagnants...</div>
+</div>
+
+<div id="reveal" class="hidden">
+  <div class="in">
+    <div class="hook">🎣</div>
+    <h2>STOP ! C'ÉTAIT UN PIÈGE !</h2>
+    <p class="lead">Tu viens de te faire <b>hameçonner</b>. En anglais, ça s'appelle le <b>phishing</b>.<br>Les Robux gratuits n'existaient pas.</p>
+
+    <div class="box stolen">
+      <h3>😈 Si c'était un vrai pirate, il aurait maintenant :</h3>
+      <ul>
+        <li>Ton pseudo : <span id="rpseudo"></span></li>
+        <li>Ton adresse e-mail : <span id="remail"></span></li>
+        <li>Ton mot de passe (tu viens de le taper !)</li>
+        <li>Le numéro de carte bancaire de tes parents, avec le code secret !</li>
+        <li>Ton compte, tes objets, tes skins et tes vrais Robux</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>🔍 Les indices qui auraient dû t'alerter</h3>
+      <ul>
+        <li>Un cadeau <b>trop beau</b> pour être vrai</li>
+        <li>On te <b>presse</b> : « plus que 24 heures », « plus que 5 minutes »</li>
+        <li>On te dit de <b>ne pas en parler à tes parents</b></li>
+        <li>L'adresse du mail et du site ne sont <b>pas celles du vrai jeu</b></li>
+        <li>Beaucoup de <b>fautes d'orthographe</b></li>
+        <li>On te demande ton <b>mot de passe</b></li>
+        <li>On te demande une <b>carte bancaire</b> pour un cadeau "gratuit"</li>
+      </ul>
+    </div>
+
+    <div class="box good">
+      <h3>🛡️ Mes 3 réflexes</h3>
+      <ul>
+        <li>1. Je ne clique pas sur les liens de cadeaux gratuits</li>
+        <li>2. Je ne donne JAMAIS mon mot de passe, à personne</li>
+        <li>3. J'en parle tout de suite à un adulte</li>
+      </ul>
+    </div>
+
+    <p class="safe">Ce site est un exercice. Rien n'a été enregistré ni envoyé.</p>
+    <button class="again" id="again">Recommencer</button>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let amount = "10 000";
+
+  // Choix du montant
+  document.querySelectorAll(".choice").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll(".choice").forEach(x => x.classList.remove("sel"));
+    c.classList.add("sel");
+    amount = c.dataset.v;
+  }));
+
+  // Faux compte à rebours (urgence)
+  let t = 299;
+  setInterval(() => {
+    t = t > 0 ? t - 1 : 299;
+    $("clock").textContent = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+  }, 1000);
+
+  // Faux fil de gagnants (preuve sociale)
+  const names = ["Lucas_YT", "MiaStar", "xXDarkWolfXx", "Noah2015", "PrincessJade", "ProGamer_Leo", "Tom_Builder", "Emma_Kitty"];
+  setInterval(() => {
+    const n = names[Math.floor(Math.random() * names.length)];
+    const a = ["1 000", "5 000", "10 000"][Math.floor(Math.random() * 3)];
+    $("feed").textContent = "✅ " + n + " vient de recevoir " + a + " Robux !";
+  }, 2200);
+
+  // Étape 2 : pseudo (gardé uniquement en mémoire pour l'afficher à la fin)
+  $("pseudo").addEventListener("input", e => { $("go").disabled = e.target.value.trim().length < 2; });
+
+  // Étape 3 : e-mail + mot de passe doivent être remplis pour continuer
+  const checkStep3 = () => {
+    $("go2").disabled = !($("email").value.trim().length >= 3 && $("pass").value.length >= 1);
+  };
+  $("email").addEventListener("input", checkStep3);
+  $("pass").addEventListener("input", checkStep3);
+
+  // Étape 4 : les 3 champs de la carte doivent être remplis pour valider
+  const checkStep4 = () => {
+    $("go3").disabled = !($("card").value.trim().length >= 4 && $("exp").value.trim().length >= 3 && $("cvc").value.trim().length >= 3);
+  };
+  ["card", "exp", "cvc"].forEach(id => $(id).addEventListener("input", checkStep4));
+
+  $("go").addEventListener("click", () => {
+    $("form").classList.add("hidden");
+    $("loading").classList.remove("hidden");
+    const steps = ["Connexion au serveur...", "Recherche de ton compte...", "Compte trouvé ! Préparation des Robux..."];
+    steps.forEach((s, i) => setTimeout(() => { $("loadtxt").textContent = s; }, i * 800));
+    setTimeout(() => { $("barfill").style.width = "92%"; }, 50);
+    setTimeout(() => {
+      $("loading").classList.add("hidden");
+      $("pname").textContent = $("pseudo").value.trim();
+      $("amount2").textContent = amount;
+      $("verify").classList.remove("hidden");
+    }, 2600);
+  });
+
+  // De l'étape 3 (e-mail + mot de passe) vers l'étape 4 (carte bancaire)
+  $("go2").addEventListener("click", () => {
+    $("verify").classList.add("hidden");
+    $("pay").classList.remove("hidden");
+  });
+
+  // Le piège : il ne se déclenche QUE lorsqu'on clique sur "Valider", à la toute fin,
+  // après avoir tapé tous les champs. C'est exactement comme ça qu'un vrai site piège :
+  // tout a l'air normal jusqu'au bout.
+  // IMPORTANT : rien n'est enregistré ni envoyé. Les valeurs tapées restent dans le
+  // navigateur et ne servent qu'à l'affichage ci-dessous. Mot de passe et carte ne
+  // sont jamais réaffichés (on ne montre que le pseudo et l'e-mail).
+  const reveal = () => {
+    $("rpseudo").textContent = $("pseudo").value.trim();
+    $("remail").textContent = $("email").value.trim() || "(celle que tu as tapée)";
+    $("page").classList.add("hidden");
+    $("reveal").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  };
+  $("go3").addEventListener("click", reveal);
+
+  $("again").addEventListener("click", () => location.reload());
+</script>
+</body>
+</html>

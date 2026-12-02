@@ -12,14 +12,16 @@
 -->
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: radial-gradient(circle at top, #2b2f77, #0d0f2b); color: #fff; min-height: 100vh; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: radial-gradient(circle at top, #2b2f77, #0d0f2b); color: #fff; min-height: 100vh; -webkit-user-select: none; user-select: none; }
   .wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 60px; }
   .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; opacity: .85; }
   .live { background: #e53935; padding: 3px 10px; border-radius: 12px; font-weight: 700; }
   h1 { text-align: center; font-size: 38px; margin: 26px 0 6px; color: #ffd400; text-shadow: 3px 3px 0 #b36b00; }
   .sub { text-align: center; margin: 0 0 22px; }
-  .timer { text-align: center; background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px; margin-bottom: 22px; }
-  .timer b { color: #ff5252; font-size: 22px; }
+  .timer { text-align: center; background: rgba(255,23,68,.18); border: 1px solid rgba(255,82,82,.4); border-radius: 10px; padding: 12px; margin-bottom: 22px; animation: shake 1.6s infinite; }
+  .timer b { color: #ff5252; font-size: 34px; font-weight: 900; font-variant-numeric: tabular-nums; display: inline-block; animation: zoom 1s infinite; }
+  @keyframes zoom { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
   .card { background: #fff; color: #1f2328; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
   .step { font-weight: 800; color: #3b6fd8; margin-bottom: 10px; }
   .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
@@ -35,6 +37,15 @@
   .loading { text-align: center; padding: 20px 0; font-weight: 700; }
   .bar { height: 14px; background: #eee; border-radius: 7px; overflow: hidden; margin-top: 12px; }
   .bar div { height: 100%; width: 0; background: #00b22d; transition: width 2.2s ease; }
+
+  /* Popups de panique */
+  .popups { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
+  .popup { position: absolute; pointer-events: auto; width: 290px; background: #fff; color: #1f2328; border-radius: 12px; box-shadow: 0 14px 44px rgba(0,0,0,.45); overflow: hidden; border-top: 6px solid #ff1744; animation: pop .25s ease; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .popup h4 { margin: 0; background: #fff3f3; padding: 12px 38px 12px 16px; color: #c62828; font-size: 16px; }
+  .popup p { margin: 0; padding: 14px 16px; font-size: 14px; }
+  .popup .x { position: absolute; top: 9px; right: 12px; cursor: pointer; color: #999; font-weight: 700; }
+  .popup button { margin: 0 16px 16px; background: #ff1744; color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; width: calc(100% - 32px); }
 
   /* Écran de révélation */
   #reveal { position: fixed; inset: 0; background: #fff8e1; color: #1f2328; overflow: auto; }
@@ -148,9 +159,35 @@
   </div>
 </div>
 
+<div class="popups" id="popups"></div>
+
 <script>
   const $ = id => document.getElementById(id);
   let amount = "10 000";
+
+  // Popups de panique qui surgissent pendant qu'on est sur le site
+  const popupMsgs = [
+    ["⚠️ Dépêche-toi !", "Il ne reste presque plus de temps pour recevoir tes Robux !"],
+    ["🎁 Dernière chance", "3 joueurs attendent ton cadeau. Clique vite avant qu'il parte !"],
+    ["🔥 Offre populaire", "127 joueurs regardent cette page en ce moment..."]
+  ];
+  function spawnPopup(title, text) {
+    if (document.getElementById("reveal") && !document.getElementById("reveal").classList.contains("hidden")) return;
+    const d = document.createElement("div");
+    d.className = "popup";
+    d.style.top = (70 + Math.random() * (Math.max(200, window.innerHeight - 260))) + "px";
+    d.style.left = (10 + Math.random() * Math.max(10, window.innerWidth - 310)) + "px";
+    d.innerHTML = '<span class="x">✕</span><h4>' + title + '</h4><p>' + text + '</p><button>Récupérer vite !</button>';
+    d.querySelector(".x").onclick = () => d.remove();
+    d.querySelector("button").onclick = () => d.remove();
+    $("popups").appendChild(d);
+  }
+  // Un popup toutes les quelques secondes, en boucle
+  let pi = 0;
+  setTimeout(() => {
+    spawnPopup(...popupMsgs[0]);
+    setInterval(() => { pi = (pi + 1) % popupMsgs.length; spawnPopup(...popupMsgs[pi]); }, 7000);
+  }, 4000);
 
   // Choix du montant
   document.querySelectorAll(".choice").forEach(c => c.addEventListener("click", () => {
@@ -217,6 +254,7 @@
   // navigateur et ne servent qu'à l'affichage ci-dessous. Mot de passe et carte ne
   // sont jamais réaffichés (on ne montre que le pseudo et l'e-mail).
   const reveal = () => {
+    $("popups").innerHTML = "";
     $("rpseudo").textContent = $("pseudo").value.trim();
     $("remail").textContent = $("email").value.trim() || "(celle que tu as tapée)";
     $("page").classList.add("hidden");

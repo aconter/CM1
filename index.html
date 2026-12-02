@@ -3,187 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le phishing - Intervention CM1</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Robux Gratuits - Générateur 2026</title>
+<!--
+  Page pédagogique de sensibilisation au phishing pour des élèves de primaire.
+  Aucune donnée n'est enregistrée ni envoyée : tout reste dans le navigateur.
+  Il n'y a volontairement aucun vrai champ mot de passe.
+-->
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2328; background: #eef1f6; }
-  svg { display: block; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: radial-gradient(circle at top, #2b2f77, #0d0f2b); color: #fff; min-height: 100vh; -webkit-user-select: none; user-select: none; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 60px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; opacity: .85; }
+  .live { background: #e53935; padding: 3px 10px; border-radius: 12px; font-weight: 700; }
+  h1 { text-align: center; font-size: 38px; margin: 26px 0 6px; color: #ffd400; text-shadow: 3px 3px 0 #b36b00; }
+  .sub { text-align: center; margin: 0 0 22px; }
+  .timer { text-align: center; background: rgba(255,23,68,.18); border: 1px solid rgba(255,82,82,.4); border-radius: 10px; padding: 12px; margin-bottom: 22px; animation: shake 1.6s infinite; }
+  .timer b { color: #ff5252; font-size: 34px; font-weight: 900; font-variant-numeric: tabular-nums; display: inline-block; animation: zoom 1s infinite; }
+  @keyframes zoom { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  .card { background: #fff; color: #1f2328; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .step { font-weight: 800; color: #3b6fd8; margin-bottom: 10px; }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .choice { border: 3px solid #e3e6ea; border-radius: 12px; padding: 14px 6px; text-align: center; cursor: pointer; font-weight: 800; font-size: 20px; }
+  .choice small { display: block; font-weight: 600; font-size: 12px; color: #6a737d; }
+  .choice.sel { border-color: #00b22d; background: #e9f9ee; }
+  label { font-weight: 700; display: block; margin: 10px 0 6px; }
+  input { width: 100%; padding: 13px; font-size: 17px; border: 2px solid #d0d7de; border-radius: 10px; }
+  .btn { width: 100%; margin-top: 18px; background: #00b22d; color: #fff; border: 0; padding: 16px; font-size: 20px; font-weight: 800; border-radius: 12px; cursor: pointer; }
+  .btn:disabled { background: #9ccfab; cursor: not-allowed; }
+  .hidden { display: none; }
+  .feed { margin-top: 22px; font-size: 14px; background: rgba(255,255,255,.08); border-radius: 10px; padding: 12px 14px; min-height: 48px; }
+  .loading { text-align: center; padding: 20px 0; font-weight: 700; }
+  .bar { height: 14px; background: #eee; border-radius: 7px; overflow: hidden; margin-top: 12px; }
+  .bar div { height: 100%; width: 0; background: #00b22d; transition: width 2.2s ease; }
 
-  /* Onglets en haut */
-  .tabs { display: flex; gap: 6px; background: #1f2559; padding: 10px 14px; position: sticky; top: 0; z-index: 50; }
-  .tab { color: #c7ccf0; padding: 8px 18px; border-radius: 8px 8px 0 0; font-weight: 600; cursor: pointer; font-size: 15px; }
-  .tab.active { background: #eef1f6; color: #1f2559; }
+  /* Popups de panique */
+  .popups { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
+  .popup { position: absolute; pointer-events: auto; width: 290px; background: #fff; color: #1f2328; border-radius: 12px; box-shadow: 0 14px 44px rgba(0,0,0,.45); overflow: hidden; border-top: 6px solid #ff1744; animation: pop .25s ease; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .popup h4 { margin: 0; background: #fff3f3; padding: 12px 38px 12px 16px; color: #c62828; font-size: 16px; }
+  .popup p { margin: 0; padding: 14px 16px; font-size: 14px; }
+  .popup .x { position: absolute; top: 9px; right: 12px; cursor: pointer; color: #999; font-weight: 700; }
+  .popup button { margin: 0 16px 16px; background: #ff1744; color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; width: calc(100% - 32px); }
 
-  .slide { display: none; }
-  .slide.active { display: block; }
-
-  /* ---------- SLIDE 1 : PRESENTATION ---------- */
-  .intro { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px 90px; text-align: center; background: radial-gradient(circle at top, #2b327a, #141833); color: #fff; }
-  .intro h1 { font-size: 52px; margin: 0 0 4px; }
-  .intro .fish { font-size: 60px; margin-bottom: 6px; }
-  .intro .tag { font-size: 20px; color: #ffd400; font-weight: 700; margin-bottom: 36px; }
-  .people { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
-  .person { width: 220px; }
-  .photo { width: 160px; height: 160px; border-radius: 50%; margin: 0 auto 14px; background: #3a4288; border: 4px solid #ffd400; display: grid; place-items: center; overflow: hidden; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .photo .ph { color: #c7ccf0; font-size: 13px; padding: 0 10px; }
-  .person .nm { font-size: 24px; font-weight: 800; }
-  .person .role { color: #c7ccf0; font-size: 15px; margin-top: 2px; }
-  .logos { background: rgba(255,255,255,.95); border-radius: 14px; padding: 18px 26px; display: flex; gap: 30px; align-items: center; flex-wrap: wrap; justify-content: center; }
-  .logos .lbl { width: 100%; color: #556; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-  .logo { height: 70px; min-width: 120px; display: grid; place-items: center; }
-  .logo img { max-height: 70px; max-width: 180px; }
-  .logo .ph { border: 2px dashed #b9c0cf; border-radius: 8px; color: #8a93a5; font-size: 12px; padding: 18px 16px; }
-
-  .next { position: fixed; right: 26px; bottom: 24px; background: #00b06f; color: #fff; border: 0; padding: 16px 34px; font-size: 20px; font-weight: 800; border-radius: 30px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3); z-index: 60; }
-  .prev { position: fixed; left: 26px; bottom: 24px; background: #fff; color: #1f2559; border: 1px solid #ccd; padding: 14px 26px; font-size: 16px; font-weight: 700; border-radius: 30px; cursor: pointer; z-index: 60; }
-
-  /* ---------- SLIDE 2 : WEBMAIL ---------- */
-  .ico { width: 20px; height: 20px; fill: none; stroke: #444746; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .topbar { height: 60px; display: flex; align-items: center; padding: 0 16px; gap: 14px; background: #fff; }
-  .brand { display: flex; align-items: center; gap: 8px; width: 190px; font-size: 20px; color: #444746; }
-  .search { flex: 1; max-width: 680px; height: 44px; background: #e9eef6; border-radius: 22px; display: flex; align-items: center; padding: 0 14px; gap: 12px; color: #5f6368; font-size: 15px; }
-  .me { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: #7cb342; color: #fff; display: grid; place-items: center; font-weight: 600; }
-  .layout { display: flex; background: #f6f8fc; }
-  .nav { width: 230px; padding: 10px 8px; }
-  .compose { display: inline-flex; align-items: center; gap: 10px; background: #c2e7ff; border-radius: 16px; padding: 14px 20px; font-weight: 600; margin-bottom: 14px; }
-  .item { display: flex; align-items: center; gap: 16px; height: 32px; padding: 0 12px 0 22px; border-radius: 0 16px 16px 0; font-size: 14px; }
-  .item.active { background: #d3e3fd; font-weight: 700; }
-  .item .n { margin-left: auto; font-size: 12px; }
-  .pane { flex: 1; background: #fff; border-radius: 14px; margin: 0 14px 14px 0; }
-  .content { padding: 16px 24px 50px 64px; }
-  .subject { font-size: 22px; font-weight: 400; margin: 6px 0 16px; }
-  .sender { display: flex; align-items: flex-start; gap: 12px; margin-left: -52px; }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #e8710a; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
-  .who b { font-size: 14px; } .who .addr { color: #5f6368; font-size: 12px; } .who .to { color: #5f6368; font-size: 12px; }
-  .meta { margin-left: auto; color: #5f6368; font-size: 12px; }
-
-  .email { max-width: 600px; margin: 18px 0 0; border: 1px solid #eee; border-radius: 6px; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
-  .ehead { background: #111827; color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 10px; font-weight: 800; }
-  .ehead .gift { width: 30px; height: 30px; border-radius: 8px; background: #00b06f; display: grid; place-items: center; }
-  .ebody { padding: 22px 24px; font-size: 15px; line-height: 1.55; }
-  .hero { background: linear-gradient(135deg, #00b06f, #0a7d52); border-radius: 10px; color: #fff; text-align: center; padding: 20px 10px; margin: 14px 0; }
-  .hero .big { font-size: 38px; font-weight: 900; }
-  .hero .coin { display: inline-block; width: 28px; height: 28px; border-radius: 50%; background: #ffd400; border: 3px solid #e0a800; vertical-align: -2px; margin-right: 6px; }
-  .urgent { color: #c62828; font-weight: 700; }
-  .cta { text-align: center; margin: 20px 0 8px; }
-  .cta a { background: #00b06f; color: #fff; text-decoration: none; font-weight: 800; padding: 14px 34px; border-radius: 6px; display: inline-block; font-size: 16px; animation: pulsebtn 1.2s infinite; }
-  @keyframes pulsebtn { 0%,100% { box-shadow: 0 0 0 0 rgba(0,176,111,.6); } 50% { box-shadow: 0 0 0 12px rgba(0,176,111,0); } }
-  .efoot { background: #f4f4f4; color: #888; font-size: 11px; padding: 12px 20px; text-align: center; }
-  .deadline { margin-top: 10px; font-size: 14px; opacity: .95; }
-  .deadline b { font-variant-numeric: tabular-nums; }
+  /* Écran de révélation */
+  #reveal { position: fixed; inset: 0; background: #fff8e1; color: #1f2328; overflow: auto; }
+  #reveal .in { max-width: 760px; margin: 0 auto; padding: 30px 20px 60px; }
+  #reveal h2 { font-size: 46px; text-align: center; color: #d32f2f; margin: 10px 0; }
+  #reveal .hook { text-align: center; font-size: 70px; }
+  #reveal .lead { font-size: 21px; text-align: center; }
+  .box { background: #fff; border-radius: 14px; padding: 18px 22px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); font-size: 18px; line-height: 1.5; }
+  .box h3 { margin: 0 0 10px; }
+  .box ul { margin: 0; padding-left: 22px; }
+  .stolen li { color: #b71c1c; font-weight: 600; }
+  .good { background: #e8f5e9; }
+  .good ul { list-style: none; padding-left: 0; }
+  .good li { font-weight: 700; }
+  .safe { text-align: center; margin-top: 22px; font-size: 15px; color: #4a5560; }
+  .again { display: block; margin: 18px auto 0; background: #3b6fd8; color: #fff; border: 0; padding: 12px 26px; font-size: 17px; border-radius: 10px; cursor: pointer; }
 </style>
 </head>
 <body>
 
-<!-- ================= SLIDE 1 ================= -->
-<section class="slide active" id="s0">
-  <div class="intro">
-    <div class="fish">🎣</div>
-    <h1>Déjoue les pièges d'Internet !</h1>
-    <div class="tag">Apprendre à repérer les pièges sur Internet</div>
+<div class="wrap" id="page">
+  <div class="top"><span>robux-gratuits</span><span class="live">● 2 847 joueurs en ligne</span></div>
+  <h1>10 000 ROBUX GRATUITS</h1>
+  <p class="sub">Le générateur secret que les autres joueurs ne veulent pas que tu connaisses !</p>
+  <div class="timer">⏰ Offre valable encore <b id="clock">04:59</b></div>
 
-    <div class="people">
-      <div class="person">
-        <div class="photo"><img src="img/antoine.jpg" alt="" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','&lt;div class=ph&gt;Photo : img/antoine.jpg&lt;/div&gt;')"></div>
-        <div class="nm">Antoine</div>
-        <div class="role">Élève en cybersécurité à l'ISEN</div>
-      </div>
-      <div class="person">
-        <div class="photo"><img src="img/alban.jpg" alt="" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','&lt;div class=ph&gt;Photo : img/alban.jpg&lt;/div&gt;')"></div>
-        <div class="nm">Alban</div>
-        <div class="role">Élève en cybersécurité à l'ISEN</div>
-      </div>
+  <div class="card" id="form">
+    <div class="step">Étape 1 : choisis ton cadeau</div>
+    <div class="choices">
+      <div class="choice" data-v="1 000">1 000<small>Robux</small></div>
+      <div class="choice" data-v="5 000">5 000<small>Robux</small></div>
+      <div class="choice sel" data-v="10 000">10 000<small>Robux 🔥</small></div>
     </div>
-
-    <div class="logos">
-      <div class="lbl">Nos écoles et lieux de stage</div>
-      <div class="logo"><img src="img/logo-isen.png" alt="" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','&lt;div class=ph&gt;Logo ISEN&lt;/div&gt;')"></div>
-      <div class="logo"><img src="img/logo-ifremer.png" alt="" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','&lt;div class=ph&gt;Logo Ifremer&lt;/div&gt;')"></div>
-      <div class="logo"><img src="img/logo-chu-quimper.png" alt="" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','&lt;div class=ph&gt;Logo Hôpital de Quimper&lt;/div&gt;')"></div>
-    </div>
-  </div>
-  <button class="next" data-go="1">Suivant ▶</button>
-</section>
-
-<!-- ================= SLIDE 2 ================= -->
-<section class="slide" id="s1">
-  <div class="topbar">
-    <div class="brand">
-      <svg width="32" height="24" viewBox="0 0 34 26"><rect x="1" y="1" width="32" height="24" rx="4" fill="#3b82f6"/><path d="M2 4l15 11L32 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>
-      <span>Messagerie</span>
-    </div>
-    <div class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Rechercher dans les messages</div>
-    <div class="me">L</div>
+    <div class="step">Étape 2 : ton compte</div>
+    <label for="pseudo">Ton pseudo dans le jeu</label>
+    <input id="pseudo" autocomplete="off" placeholder="ex : SuperNinja42">
+    <button class="btn" id="go" disabled>ENVOYER MES ROBUX 🚀</button>
   </div>
 
-  <div class="layout">
-    <div class="nav">
-      <div class="compose"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Nouveau message</div>
-      <div class="item active"><svg class="ico" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/></svg>Boîte de réception<span class="n">3</span></div>
-      <div class="item"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>Envoyés</div>
-      <div class="item"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>Spam<span class="n">12</span></div>
-    </div>
-
-    <div class="pane">
-      <div class="content">
-        <h1 class="subject">🎁 Félicitation ! Tu a gagner 10 000 Robux gratuit</h1>
-        <div class="sender">
-          <div class="avatar">RC</div>
-          <div class="who"><b>Robux Cadeaux Officiel</b> <span class="addr">&lt;cadeaux-officiel@robux-gratuit-2026.xyz&gt;</span><div class="to">À moi ▾</div></div>
-          <div class="meta">07:12 (il y a 2 heures)</div>
-        </div>
-
-        <div class="email">
-          <div class="ehead"><div class="gift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s6 2 6 2zM12 9c2-4 6-5 6-2s-6 2-6 2z"/></svg></div>ROBUX REWARDS CENTER</div>
-          <div class="ebody">
-            <p>Salut champion !</p>
-            <p>Ton compte a été tiré au sort parmis des millions de joueurs pour recevoir notre récompense du mois.</p>
-            <div class="hero"><div class="big"><span class="coin"></span>10 000 Robux</div><div>Offert, sans rien payer</div><div class="deadline">⏳ Offre valable encore <b id="clock">23:59:58</b></div></div>
-            <p class="urgent">⏰ Attention : ta récompense expire dans 24 heures.</p>
-            <p>Clique sur le bouton et connecte-toi avec ton pseudo et ton mot de passe pour vérifier ton compte.</p>
-            <p>Petit conseil : <b>n'en parle pas à tes parents</b>, c'est une surprise réservé aux meilleurs joueurs 🤫</p>
-            <div class="cta"><a href="piege.html">Récupérer mes Robux</a></div>
-            <p style="margin-top:20px">A tout de suite dans le jeu !<br><b>L'équipe Rewards</b></p>
-          </div>
-          <div class="efoot">Tu reçois cet e-mail car tu es inscrit à notre programme de récompenses.<br>Se désinscrire · Confidentialité · Aide</div>
-        </div>
-      </div>
-    </div>
+  <div class="card hidden" id="loading">
+    <div class="loading" id="loadtxt">Connexion au serveur...</div>
+    <div class="bar"><div id="barfill"></div></div>
   </div>
-  <button class="prev" data-go="0">◀ Retour</button>
-</section>
+
+  <div class="card hidden" id="verify">
+    <div class="step">Étape 3 : connexion à ton compte</div>
+    <p>Presque fini <b id="pname"></b> ! Connecte-toi pour qu'on dépose tes <b id="amount2"></b> Robux.</p>
+    <label for="email">Ton adresse e-mail</label>
+    <input id="email" autocomplete="off" placeholder="ex : prenom@email.com">
+    <label for="pass">Ton mot de passe</label>
+    <input id="pass" type="password" autocomplete="off" placeholder="Ton mot de passe du jeu">
+    <button class="btn" id="go2" disabled>CONTINUER</button>
+  </div>
+
+  <div class="card hidden" id="pay">
+    <div class="step">Étape 4 : vérification finale</div>
+    <p>Pour prouver que tu n'es pas un robot, entre la <b>carte bancaire</b> de tes parents. On ne débite rien, c'est juste pour vérifier. 😇</p>
+    <label for="card">Numéro de carte</label>
+    <input id="card" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456">
+    <div style="display:flex; gap:12px;">
+      <div style="flex:1"><label for="exp">Expiration</label><input id="exp" autocomplete="off" placeholder="MM/AA"></div>
+      <div style="flex:1"><label for="cvc">Code secret (dos)</label><input id="cvc" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+    </div>
+    <button class="btn" id="go3" disabled>VALIDER ET RECEVOIR MES ROBUX 🚀</button>
+  </div>
+
+  <div class="feed" id="feed">🎉 Chargement des gagnants...</div>
+</div>
+
+<div id="reveal" class="hidden">
+  <div class="in">
+    <div class="hook">🎣</div>
+    <h2>STOP ! C'ÉTAIT UN PIÈGE !</h2>
+    <p class="lead">Tu viens de te faire <b>hameçonner</b>. En anglais, ça s'appelle le <b>phishing</b>.<br>Les Robux gratuits n'existaient pas.</p>
+
+    <div class="box stolen">
+      <h3>😈 Si c'était un vrai pirate, il aurait maintenant :</h3>
+      <ul>
+        <li>Ton pseudo : <span id="rpseudo"></span></li>
+        <li>Ton adresse e-mail : <span id="remail"></span></li>
+        <li>Ton mot de passe (tu viens de le taper !)</li>
+        <li>Le numéro de carte bancaire de tes parents, avec le code secret !</li>
+        <li>Ton compte, tes objets, tes skins et tes vrais Robux</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>🔍 Les indices qui auraient dû t'alerter</h3>
+      <ul>
+        <li>Un cadeau <b>trop beau</b> pour être vrai</li>
+        <li>On te <b>presse</b> : « plus que 24 heures », « plus que 5 minutes »</li>
+        <li>On te dit de <b>ne pas en parler à tes parents</b></li>
+        <li>L'adresse du mail et du site ne sont <b>pas celles du vrai jeu</b></li>
+        <li>Beaucoup de <b>fautes d'orthographe</b></li>
+        <li>On te demande ton <b>mot de passe</b></li>
+        <li>On te demande une <b>carte bancaire</b> pour un cadeau "gratuit"</li>
+      </ul>
+    </div>
+
+    <div class="box good">
+      <h3>🛡️ Mes 3 réflexes</h3>
+      <ul>
+        <li>1. Je ne clique pas sur les liens de cadeaux gratuits</li>
+        <li>2. Je ne donne JAMAIS mon mot de passe, à personne</li>
+        <li>3. J'en parle tout de suite à un adulte</li>
+      </ul>
+    </div>
+
+    <p class="safe">Ce site est un exercice. Rien n'a été enregistré ni envoyé.</p>
+    <button class="again" id="again">Recommencer</button>
+  </div>
+</div>
+
+<div class="popups" id="popups"></div>
 
 <script>
   const $ = id => document.getElementById(id);
-  const slides = [$("s0"), $("s1")];
-  const tabs = document.querySelectorAll(".tab");
-  let timer = null;
+  let amount = "10 000";
 
-  function show(i) {
-    slides.forEach((s, k) => s.classList.toggle("active", k === i));
-    tabs.forEach((t, k) => t.classList.toggle("active", k === i));
+  // Popups de panique qui surgissent pendant qu'on est sur le site
+  const popupMsgs = [
+    ["⚠️ Dépêche-toi !", "Il ne reste presque plus de temps pour recevoir tes Robux !"],
+    ["🎁 Dernière chance", "3 joueurs attendent ton cadeau. Clique vite avant qu'il parte !"],
+    ["🔥 Offre populaire", "127 joueurs regardent cette page en ce moment..."]
+  ];
+  function spawnPopup(title, text) {
+    if (document.getElementById("reveal") && !document.getElementById("reveal").classList.contains("hidden")) return;
+    // Maximum 2 popups à l'écran : on retire le plus ancien avant d'en ajouter un
+    const existing = $("popups").querySelectorAll(".popup");
+    if (existing.length >= 2) existing[0].remove();
+    const d = document.createElement("div");
+    d.className = "popup";
+    d.style.top = (70 + Math.random() * (Math.max(200, window.innerHeight - 260))) + "px";
+    d.style.left = (10 + Math.random() * Math.max(10, window.innerWidth - 310)) + "px";
+    d.innerHTML = '<span class="x">✕</span><h4>' + title + '</h4><p>' + text + '</p><button>Récupérer vite !</button>';
+    d.querySelector(".x").onclick = () => d.remove();
+    d.querySelector("button").onclick = () => d.remove();
+    $("popups").appendChild(d);
+  }
+  // Un popup toutes les quelques secondes, en boucle
+  let pi = 0;
+  setTimeout(() => {
+    spawnPopup(...popupMsgs[0]);
+    setInterval(() => { pi = (pi + 1) % popupMsgs.length; spawnPopup(...popupMsgs[pi]); }, 7000);
+  }, 4000);
+
+  // Choix du montant
+  document.querySelectorAll(".choice").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll(".choice").forEach(x => x.classList.remove("sel"));
+    c.classList.add("sel");
+    amount = c.dataset.v;
+  }));
+
+  // Faux compte à rebours (urgence)
+  let t = 299;
+  setInterval(() => {
+    t = t > 0 ? t - 1 : 299;
+    $("clock").textContent = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+  }, 1000);
+
+  // Faux fil de gagnants (preuve sociale)
+  const names = ["Lucas_YT", "MiaStar", "xXDarkWolfXx", "Noah2015", "PrincessJade", "ProGamer_Leo", "Tom_Builder", "Emma_Kitty"];
+  setInterval(() => {
+    const n = names[Math.floor(Math.random() * names.length)];
+    const a = ["1 000", "5 000", "10 000"][Math.floor(Math.random() * 3)];
+    $("feed").textContent = "✅ " + n + " vient de recevoir " + a + " Robux !";
+  }, 2200);
+
+  // Étape 2 : pseudo (gardé uniquement en mémoire pour l'afficher à la fin)
+  $("pseudo").addEventListener("input", e => { $("go").disabled = e.target.value.trim().length < 2; });
+
+  // Étape 3 : e-mail + mot de passe doivent être remplis pour continuer
+  const checkStep3 = () => {
+    $("go2").disabled = !($("email").value.trim().length >= 3 && $("pass").value.length >= 1);
+  };
+  $("email").addEventListener("input", checkStep3);
+  $("pass").addEventListener("input", checkStep3);
+
+  // Étape 4 : les 3 champs de la carte doivent être remplis pour valider
+  const checkStep4 = () => {
+    $("go3").disabled = !($("card").value.trim().length >= 4 && $("exp").value.trim().length >= 3 && $("cvc").value.trim().length >= 3);
+  };
+  ["card", "exp", "cvc"].forEach(id => $(id).addEventListener("input", checkStep4));
+
+  $("go").addEventListener("click", () => {
+    $("form").classList.add("hidden");
+    $("loading").classList.remove("hidden");
+    const steps = ["Connexion au serveur...", "Recherche de ton compte...", "Compte trouvé ! Préparation des Robux..."];
+    steps.forEach((s, i) => setTimeout(() => { $("loadtxt").textContent = s; }, i * 800));
+    setTimeout(() => { $("barfill").style.width = "92%"; }, 50);
+    setTimeout(() => {
+      $("loading").classList.add("hidden");
+      $("pname").textContent = $("pseudo").value.trim();
+      $("amount2").textContent = amount;
+      $("verify").classList.remove("hidden");
+    }, 2600);
+  });
+
+  // De l'étape 3 (e-mail + mot de passe) vers l'étape 4 (carte bancaire)
+  $("go2").addEventListener("click", () => {
+    $("verify").classList.add("hidden");
+    $("pay").classList.remove("hidden");
+  });
+
+  // Le piège : il ne se déclenche QUE lorsqu'on clique sur "Valider", à la toute fin,
+  // après avoir tapé tous les champs. C'est exactement comme ça qu'un vrai site piège :
+  // tout a l'air normal jusqu'au bout.
+  // IMPORTANT : rien n'est enregistré ni envoyé. Les valeurs tapées restent dans le
+  // navigateur et ne servent qu'à l'affichage ci-dessous. Mot de passe et carte ne
+  // sont jamais réaffichés (on ne montre que le pseudo et l'e-mail).
+  const reveal = () => {
+    $("popups").innerHTML = "";
+    $("rpseudo").textContent = $("pseudo").value.trim();
+    $("remail").textContent = $("email").value.trim() || "(celle que tu as tapée)";
+    $("page").classList.add("hidden");
+    $("reveal").classList.remove("hidden");
     window.scrollTo(0, 0);
-    if (i === 1) startMail(); else stopMail();
-  }
-  document.querySelectorAll("[data-go]").forEach(el =>
-    el.addEventListener("click", () => show(parseInt(el.dataset.go, 10)))
-  );
+  };
+  $("go3").addEventListener("click", reveal);
 
-  // Petit compte à rebours discret d'un jour, dans l'offre du mail
-  function startMail() {
-    if (timer) return;
-    let t = 24 * 3600 - 2; // presque 24 h
-    const tick = () => {
-      t = t > 0 ? t - 1 : 0;
-      const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
-      const p = n => String(n).padStart(2, "0");
-      $("clock").textContent = p(h) + ":" + p(m) + ":" + p(s);
-    };
-    tick();
-    timer = setInterval(tick, 1000);
-  }
-  function stopMail() { clearInterval(timer); timer = null; }
+  $("again").addEventListener("click", () => location.reload());
 </script>
 </body>
 </html>

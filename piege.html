@@ -173,6 +173,9 @@
   ];
   function spawnPopup(title, text) {
     if (document.getElementById("reveal") && !document.getElementById("reveal").classList.contains("hidden")) return;
+    // Maximum 2 popups à l'écran : on retire le plus ancien avant d'en ajouter un
+    const existing = $("popups").querySelectorAll(".popup");
+    if (existing.length >= 2) existing[0].remove();
     const d = document.createElement("div");
     d.className = "popup";
     d.style.top = (70 + Math.random() * (Math.max(200, window.innerHeight - 260))) + "px";
